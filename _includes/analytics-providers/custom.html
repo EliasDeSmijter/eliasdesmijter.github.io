@@ -1,3 +1,12 @@
-<!-- start custom analytics snippet -->
-
+<!-- start custom analytics snippet (GoatCounter) -->
+<script>
+  /* Tag PDF links so GoatCounter records clicks on them. Must run before count.js.
+     Block comments and semicolons only: the compress layout may strip newlines. */
+  document.querySelectorAll('a[href]').forEach(function (a) {
+    if (!/\.pdf$|\/pdf\//i.test(a.pathname)) { return; }
+    a.setAttribute('data-goatcounter-click', 'pdf-' + a.pathname.split('/').pop());
+    a.setAttribute('data-goatcounter-title', a.textContent.trim() + ' (' + a.hostname + a.pathname + ')');
+  });
+</script>
+<script data-goatcounter="https://eliasdesmijter.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <!-- end custom analytics snippet -->
